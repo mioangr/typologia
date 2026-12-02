@@ -1,0 +1,29 @@
+# Κεντρικό μητρώο εννοιών.
+# Οι τάξεις και οι πηγές είναι προσωρινές μέχρι να επαληθευτούν
+# από επίσημα σχολικά βιβλία / προγράμματα σπουδών.
+
+- id: ALG-001
+  title: "Προσεταιριστική ιδιότητα"
+  subject: "Mathematics"
+  topic: "Algebra / Ιδιότητες πράξεων"
+  type: "property"
+  introduced: "to-verify"
+  revisited: []
+  used_in:
+    - "Β΄ Λυκείου"
+  prerequisites: []
+  source: ""
+  status: "to-verify"
+
+- id: TRIG-001
+  title: "Μοναδιαίος κύκλος"
+  subject: "Mathematics"
+  topic: "Trigonometry"
+  type: "definition-and-diagram"
+  introduced: "to-verify"
+  revisited: []
+  used_in:
+    - "Β΄ Λυκείου"
+  prerequisites: []
+  source: ""
+  status: "to-verify"
