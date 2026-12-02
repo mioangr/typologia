@@ -37,7 +37,7 @@ jobs:
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
         with:
-          version: "latest"
+          version: release
 
       - name: Render book (HTML and PDF)
         uses: quarto-dev/quarto-actions/render@v2
