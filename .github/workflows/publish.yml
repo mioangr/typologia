@@ -34,10 +34,18 @@ jobs:
       - name: Generate diagrams
         run: python python/diagrams/generate_unit_circle.py
 
+      - name: Install SVG converter
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y librsvg2-bin
+
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           version: release
+          tinytex: true
 
       - name: Render book (HTML and PDF)
         uses: quarto-dev/quarto-actions/render@v2

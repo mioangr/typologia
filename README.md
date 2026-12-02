@@ -8,6 +8,7 @@
 ## Απαιτούμενα εργαλεία
 
 - [Quarto](https://quarto.org/docs/get-started/)
+- TinyTeX για την παραγωγή PDF με XeLaTeX
 - [Python 3](https://www.python.org/) (για την αυτόματη παραγωγή διαγραμμάτων)
 - VS Code με προαιρετικές επεκτάσεις Quarto και Python
 - Git
@@ -17,11 +18,13 @@
 Από τον κεντρικό φάκελο του repository:
 
 ```bash
+quarto install tinytex
 python -m pip install -r requirements.txt
 python python/diagrams/generate_unit_circle.py
 quarto render
 ```
 
+Η εγκατάσταση του TinyTeX απαιτείται μία φορά για την παραγωγή PDF.
 Το Quarto θα δημιουργήσει το HTML και το PDF στον φάκελο `_site/`.
 
 Για παραγωγή μόνο μίας μορφής:
