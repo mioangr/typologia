@@ -56,41 +56,41 @@ $$
 
 ### Περιττή και άρτια συμμετρία
 
+::: {.identity-equation}
 $$
-\begin{aligned}
-\sin(-\varphi) &= -\sin(\varphi)
-\end{aligned}
+\boldsymbol{\sin(-\varphi) = -\sin(\varphi)}
 $$
+:::
 
 Η συμμετρία ως προς τον οριζόντιο άξονα αλλάζει το πρόσημο της τεταγμένης, δηλαδή του ημιτόνου.
 
 ![Σύγκριση των γωνιών φ και −φ: οι τεταγμένες των αντίστοιχων σημείων είναι αντίθετες.](../../Figures/Mathematics/unit-circle-sine-reflection.svg){fig-align="center" width="360"}
 
+::: {.identity-equation}
 $$
-\begin{aligned}
-\sin(\varphi+\pi) &= -\sin(\varphi)
-\end{aligned}
+\boldsymbol{\sin(\varphi+\pi) = -\sin(\varphi)}
 $$
+:::
 
 Οι γωνίες $\varphi$ και $\varphi+\pi$ αντιστοιχούν σε διαμετρικά αντίθετα σημεία, με αντίθετες τεταγμένες.
 
 ![Σύγκριση των γωνιών φ και φ + π: οι τεταγμένες των διαμετρικά αντίθετων σημείων είναι αντίθετες.](../../Figures/Mathematics/unit-circle-sine-opposite.svg){fig-align="center" width="360"}
 
+::: {.identity-equation}
 $$
-\begin{aligned}
-\cos(-\varphi) &= \cos(\varphi)
-\end{aligned}
+\boldsymbol{\cos(-\varphi) = \cos(\varphi)}
 $$
+:::
 
 Η συμμετρία ως προς τον οριζόντιο άξονα διατηρεί την τετμημένη, δηλαδή το συνημίτονο.
 
 ![Σύγκριση των γωνιών φ και −φ: οι τετμημένες των αντίστοιχων σημείων είναι ίσες.](../../Figures/Mathematics/unit-circle-cosine-reflection.svg){fig-align="center" width="360"}
 
+::: {.identity-equation}
 $$
-\begin{aligned}
-\cos(\varphi+\pi) &= -\cos(\varphi)
-\end{aligned}
+\boldsymbol{\cos(\varphi+\pi) = -\cos(\varphi)}
 $$
+:::
 
 Τα διαμετρικά αντίθετα σημεία έχουν αντίθετες τετμημένες.
 
@@ -98,11 +98,11 @@ $$
 
 ### Πυθαγόρεια ταυτότητα
 
+::: {.identity-equation}
 $$
-\begin{aligned}
-\sin^2(\varphi)+\cos^2(\varphi) &= 1
-\end{aligned}
+\boldsymbol{\sin^2(\varphi)+\cos^2(\varphi) = 1}
 $$
+:::
 
 Στον μοναδιαίο κύκλο, οι κάθετες πλευρές έχουν μήκη $\cos(\varphi)$ και $\sin(\varphi)$, ενώ η υποτείνουσα είναι η ακτίνα, ίση με $1$. Από το Πυθαγόρειο θεώρημα προκύπτει η ταυτότητα.
 

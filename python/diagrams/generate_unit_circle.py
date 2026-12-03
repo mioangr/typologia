@@ -19,6 +19,26 @@ IDENTITY_ANGLE: float = math.radians(55)
 IDENTITY_COLORS: tuple[str, str] = ("#1f77b4", "#d62728")
 
 
+def draw_text(
+    axis: matplotlib.axes.Axes,
+    x: float,
+    y: float,
+    text: str,
+    color: str = LINE_COLOR,
+    ha: Literal["left", "center", "right"] = "center",
+    va: Literal["top", "center", "bottom"] = "center",
+) -> None:
+    axis.text(
+        x,
+        y,
+        text,
+        color=color,
+        ha=ha,
+        va=va,
+        bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.75},
+    )
+
+
 def create_unit_circle(
     side: float,
 ) -> tuple[matplotlib.figure.Figure, matplotlib.axes.Axes]:
@@ -45,96 +65,124 @@ def create_unit_circle(
     axis.spines["right"].set_visible(False)
     axis.set_xticks([])
     axis.set_yticks([])
-    axis.text(-1.06, -0.08, "-1", ha="right", va="top", color=LINE_COLOR)
-    axis.text(1.06, -0.08, "1", ha="left", va="top", color=LINE_COLOR)
-    axis.text(-0.08, -0.08, "0", ha="right", va="top", color=LINE_COLOR)
-    axis.text(-0.08, 1.06, "1", ha="right", va="bottom", color=LINE_COLOR)
-    axis.text(-0.08, -1.06, "-1", ha="right", va="top", color=LINE_COLOR)
+    draw_text(axis, -1.06, -0.08, "-1", ha="right", va="top")
+    draw_text(axis, 1.06, -0.08, "1", ha="left", va="top")
+    draw_text(axis, -0.08, -0.08, "0", ha="right", va="top")
+    draw_text(axis, -0.08, 1.06, "1", ha="right", va="bottom")
+    draw_text(axis, -0.08, -1.06, "-1", ha="right", va="top")
 
     return figure, axis
 
 
-def draw_point_and_projections( axis: matplotlib.axes.Axes, 
-                               theta: float) -> None:
+def draw_projection(
+    axis: matplotlib.axes.Axes,
+    theta: float,
+    projection_axis: Literal["x", "y"],
+    label: str,
+    color: str,
+    offset: float = 0,
+) -> None:
     x = math.cos(theta)
     y = math.sin(theta)
 
-    axis.plot([0, x], [0, y], color=LINE_COLOR, linewidth=LINE_WIDTH)
-    axis.plot(
-        [x, x],
-        [y, 0],
-        color=X_VECTOR_COLOR,
-        linestyle="--",
-        linewidth=LINE_WIDTH,
-    )
-    axis.plot(
-        [x, 0],
-        [y, y],
-        color=Y_VECTOR_COLOR,
-        linestyle="--",
-        linewidth=LINE_WIDTH,
-    )
+    if projection_axis == "x":
+        start = (0, offset)
+        end = (x, offset)
+        axis.plot(
+            [x, end[0]],
+            [y, end[1]],
+            color=color,
+            linestyle="--",
+            linewidth=LINE_WIDTH,
+            zorder=3,
+        )
+        point_is_above_projection = y >= offset
+        if offset != 0:
+            label_x = x + (0.1 if x >= 0 else -0.1)
+            label_y = offset + (0.12 if offset > 0 else -0.12)
+            label_ha = "left" if x >= 0 else "right"
+            label_va = "bottom" if offset > 0 else "top"
+        elif x < 0 and not point_is_above_projection:
+            label_x = 0.12
+            label_y = offset - 0.32
+            label_ha = "left"
+            label_va = "top"
+        else:
+            label_x = x
+            label_y = offset + (-0.14 if point_is_above_projection else 0.14)
+            label_ha = "right" if x >= 0 else "left"
+            label_va = "top" if point_is_above_projection else "bottom"
+    else:
+        start = (offset, 0)
+        end = (offset, y)
+        axis.plot(
+            [x, end[0]],
+            [y, end[1]],
+            color=color,
+            linestyle="--",
+            linewidth=LINE_WIDTH,
+            zorder=3,
+        )
+        point_is_right_of_projection = x >= offset
+        label_x = offset + (-0.08 if point_is_right_of_projection else 0.08)
+        label_y = y
+        label_ha = "right" if point_is_right_of_projection else "left"
+        label_va = "center"
 
     axis.annotate(
         "",
-        xy=(x, 0),
-        xytext=(0, 0),
+        xy=end,
+        xytext=start,
         arrowprops={
             "arrowstyle": "->",
-            "color": X_VECTOR_COLOR,
+            "color": color,
             "linewidth": VECTOR_WIDTH,
             "mutation_scale": 11,
             "shrinkA": 0,
             "shrinkB": 0,
         },
     )
-    axis.annotate(
-        "",
-        xy=(0, y),
-        xytext=(0, 0),
-        arrowprops={
-            "arrowstyle": "->",
-            "color": Y_VECTOR_COLOR,
-            "linewidth": VECTOR_WIDTH,
-            "mutation_scale": 11,
-            "shrinkA": 0,
-            "shrinkB": 0,
-        },
+    draw_text(
+        axis,
+        label_x,
+        label_y,
+        label,
+        color,
+        ha=label_ha,
+        va=label_va,
     )
 
-    axis.scatter([x], [y], color=LINE_COLOR, zorder=5)
-    axis.scatter(
-        [x],
-        [0],
-        facecolors="none",
-        edgecolors=X_VECTOR_COLOR,
-        linewidths=LINE_WIDTH,
-        zorder=5,
-    )
-    axis.scatter(
-        [0],
-        [y],
-        facecolors="none",
-        edgecolors=Y_VECTOR_COLOR,
-        linewidths=LINE_WIDTH,
-        zorder=5,
-    )
-    axis.text(x + 0.04, y + 0.04, "(συν θ, ημ θ)")
-    axis.text(x / 2, -0.1, "συν θ", ha="center", color=X_VECTOR_COLOR)
-    axis.text(-0.12, y / 2, "ημ θ", va="center", rotation=90, color=Y_VECTOR_COLOR)
-    axis.text(0.2, 0.06, r"$\theta$")
+
+def draw_point_and_projections(
+    axis: matplotlib.axes.Axes, theta: float
+) -> None:
+    x = math.cos(theta)
+    y = math.sin(theta)
+
+    draw_argument_on_circle(axis, theta, r"$\theta$", LINE_COLOR, 0.28, "--")
+    draw_projection(axis, theta, "x", r"$\cos\theta$", X_VECTOR_COLOR)
+    draw_projection(axis, theta, "y", r"$\sin\theta$", Y_VECTOR_COLOR)
+    draw_text(axis, x + 0.04, y + 0.04, r"$(\cos\theta,\sin\theta)$")
 
 
 def draw_argument_on_circle(
-        axis: matplotlib.axes.Axes,
-        theta: float,
-        label: str,
-        color: str,) -> None:
+    axis: matplotlib.axes.Axes,
+    theta: float,
+    label: str,
+    color: str,
+    arc_radius: float,
+    ray_linestyle: str,
+) -> None:
     x = math.cos(theta)
     y = math.sin(theta)
-    axis.plot([0, x], [0, y], color=color, linewidth=VECTOR_WIDTH)
+    axis.plot(
+        [0, x],
+        [0, y],
+        color=color,
+        linewidth=VECTOR_WIDTH,
+        linestyle=ray_linestyle,
+    )
 
-    arc_radius = 0.28
     steps = max(2, int(abs(theta) * 40))
     arc_angles = [theta * index / steps for index in range(steps + 1)]
     arc_x = [arc_radius * math.cos(angle) for angle in arc_angles]
@@ -144,138 +192,143 @@ def draw_argument_on_circle(
         "",
         xy=(arc_x[-1], arc_y[-1]),
         xytext=(arc_x[-2], arc_y[-2]),
-        arrowprops={"arrowstyle": "->", "color": color, "linewidth": VECTOR_WIDTH},
-        )
+        arrowprops={
+            "arrowstyle": "->",
+            "color": color,
+            "linewidth": VECTOR_WIDTH,
+            "mutation_scale": 10,
+        },
+    )
 
     label_angle = theta / 2
-    axis.text(
-        0.43 * math.cos(label_angle),
-        0.43 * math.sin(label_angle),
+    label_radius = arc_radius + 0.16
+    draw_text(
+        axis,
+        label_radius * math.cos(label_angle),
+        label_radius * math.sin(label_angle),
         label,
+        color,
         ha="center",
         va="center",
-        color=color,
-        )
+    )
     axis.scatter([x], [y], color=color, zorder=5)
 
 
-def draw_projection(
-        axis: matplotlib.axes.Axes,
-        theta: float,
-        projection_axis: Literal["x", "y"],
-        label: str,
-        color: str,
-        ) -> None:
-    x = math.cos(theta)
-    y = math.sin(theta)
-
-    if projection_axis == "x":
-        axis.plot([x, x], [0, y], color=color, linestyle="--", linewidth=LINE_WIDTH)
-        axis.scatter([x], [0], color=color, zorder=5)
-        axis.text(
-            x,
-            -0.16 if y >= 0 else -0.29,
-            label,
-            ha="center",
-            va="top",
-            color=color,
-        )
-    else:
-        axis.plot([0, x], [y, y], color=color, linestyle="--", linewidth=LINE_WIDTH)
-        axis.scatter([0], [y], color=color, zorder=5)
-        axis.text(
-            0.08,
-            y,
-            label,
-            ha="left",
-            va="center",
-            color=color,
-        )
-
-
 def save_identity_pair(
-    filename: str,
-    first_angle: float,
-    first_label: str,
-    second_angle: float,
-    second_label: str,
-    projection_axis: Literal["x", "y"],
-    first_projection: str,
-    second_projection: str,
-) -> None:
+        filename: str,
+        first_angle: float,
+        first_label: str,
+        second_angle: float,
+        second_label: str,
+        projection_axis: Literal["x", "y"],
+        first_projection: str,
+        second_projection: str,
+    ) -> None:
     figure, axis = create_unit_circle(IDENTITY_SIDE)
+    first_arc_radius = 0.28
+    second_arc_radius = 0.38
 
     draw_argument_on_circle(
-        axis, first_angle, first_label, IDENTITY_COLORS[0]
-    )
+            axis,
+            first_angle,
+            first_label,
+            IDENTITY_COLORS[0],
+            first_arc_radius,
+            "--",
+        )
     draw_argument_on_circle(
-        axis, second_angle, second_label, IDENTITY_COLORS[1]
-    )
+            axis,
+            second_angle,
+            second_label,
+            IDENTITY_COLORS[1],
+            second_arc_radius,
+            "-",
+        )
+    first_projection_coordinate = (
+            math.cos(first_angle) if projection_axis == "x" else math.sin(first_angle)
+        )
+    second_projection_coordinate = (
+            math.cos(second_angle) if projection_axis == "x" else math.sin(second_angle)
+        )
+    projections_overlap = math.isclose(
+            first_projection_coordinate, second_projection_coordinate, abs_tol=1e-9
+        )
+    projection_offsets = (0.035, -0.035) if projections_overlap else (0, 0)
     draw_projection(
-        axis, first_angle, projection_axis, first_projection, IDENTITY_COLORS[0]
-    )
+            axis,
+            first_angle,
+            projection_axis,
+            first_projection,
+            IDENTITY_COLORS[0],
+            projection_offsets[0],
+        )
     draw_projection(
-        axis, second_angle, projection_axis, second_projection, IDENTITY_COLORS[1]
-    )
+            axis,
+            second_angle,
+            projection_axis,
+            second_projection,
+            IDENTITY_COLORS[1],
+            projection_offsets[1],
+        )
 
     figure.tight_layout()
-    figure.savefig(
-        str(OUTPUT_FILE.parent / filename), format="svg", bbox_inches="tight"
-    )
+    figure.savefig( str(OUTPUT_FILE.parent / filename), 
+                    format="svg", 
+                    bbox_inches="tight" )
     matplotlib.pyplot.close(figure)
 
 
 def generate_identity_diagrams() -> None:
     phi = IDENTITY_ANGLE
     save_identity_pair(
-        "unit-circle-sine-reflection.svg",
-        phi,
-        r"$\varphi$",
-        -phi,
-        r"$-\varphi$",
-        "y",
-        r"$\sin\varphi$",
-        r"$\sin(-\varphi)$",
-    )
+            "unit-circle-sine-reflection.svg",
+            phi,
+            r"$\varphi$",
+            -phi,
+            r"$-\varphi$",
+            "y",
+            r"$\sin\varphi$",
+            r"$\sin(-\varphi)$",
+        )
     save_identity_pair(
-        "unit-circle-sine-opposite.svg",
-        phi,
-        r"$\varphi$",
-        phi + math.pi,
-        r"$\varphi+\pi$",
-        "y",
-        r"$\sin\varphi$",
-        r"$\sin(\varphi+\pi)$",
-    )
+            "unit-circle-sine-opposite.svg",
+            phi,
+            r"$\varphi$",
+            phi + math.pi,
+            r"$\varphi+\pi$",
+            "y",
+            r"$\sin\varphi$",
+            r"$\sin(\varphi+\pi)$",
+        )
     save_identity_pair(
-        "unit-circle-cosine-reflection.svg",
-        phi,
-        r"$\varphi$",
-        -phi,
-        r"$-\varphi$",
-        "x",
-        r"$\cos\varphi$",
-        r"$\cos(-\varphi)$",
-    )
+            "unit-circle-cosine-reflection.svg",
+            phi,
+            r"$\varphi$",
+            -phi,
+            r"$-\varphi$",
+            "x",
+            r"$\cos\varphi$",
+            r"$\cos(-\varphi)$",
+        )
     save_identity_pair(
-        "unit-circle-cosine-opposite.svg",
-        phi,
-        r"$\varphi$",
-        phi + math.pi,
-        r"$\varphi+\pi$",
-        "x",
-        r"$\cos\varphi$",
-        r"$\cos(\varphi+\pi)$",
-    )
+            "unit-circle-cosine-opposite.svg",
+            phi,
+            r"$\varphi$",
+            phi + math.pi,
+            r"$\varphi+\pi$",
+            "x",
+            r"$\cos\varphi$",
+            r"$\cos(\varphi+\pi)$",
+        )
 
     figure, axis = create_unit_circle(IDENTITY_SIDE)
     draw_point_and_projections(axis, phi)
     figure.tight_layout()
     figure.savefig(
-        str(OUTPUT_FILE.parent / "unit-circle-pythagorean.svg"),
-        format="svg",
-        bbox_inches="tight",
-    )
+            str(OUTPUT_FILE.parent / "unit-circle-pythagorean.svg"),
+            format="svg",
+            bbox_inches="tight",
+        )
     matplotlib.pyplot.close(figure)
 
 
