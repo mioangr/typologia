@@ -41,7 +41,7 @@ $$
 Για σημείο του κύκλου που αντιστοιχεί σε γωνία $\theta$ (σε ακτίνια), οι συντεταγμένες του είναι:  
 
 $$
-x=\cos(\theta), \qquad y=\sin(\theta)
+x=\operatorname{συν}(\theta), \qquad y=\operatorname{ημ}(\theta)
 $$
 
 
@@ -58,7 +58,7 @@ $$
 
 ::: {.identity-equation}
 $$
-\boldsymbol{\sin(-\varphi) = -\sin(\varphi)}
+\boldsymbol{\operatorname{ημ}(-\varphi) = -\operatorname{ημ}(\varphi)}
 $$
 :::
 
@@ -68,7 +68,7 @@ $$
 
 ::: {.identity-equation}
 $$
-\boldsymbol{\sin(\varphi+\pi) = -\sin(\varphi)}
+\boldsymbol{\operatorname{ημ}(\varphi+\pi) = -\operatorname{ημ}(\varphi)}
 $$
 :::
 
@@ -78,7 +78,7 @@ $$
 
 ::: {.identity-equation}
 $$
-\boldsymbol{\cos(-\varphi) = \cos(\varphi)}
+\boldsymbol{\operatorname{συν}(-\varphi) = \operatorname{συν}(\varphi)}
 $$
 :::
 
@@ -88,7 +88,7 @@ $$
 
 ::: {.identity-equation}
 $$
-\boldsymbol{\cos(\varphi+\pi) = -\cos(\varphi)}
+\boldsymbol{\operatorname{συν}(\varphi+\pi) = -\operatorname{συν}(\varphi)}
 $$
 :::
 
@@ -100,10 +100,10 @@ $$
 
 ::: {.identity-equation}
 $$
-\boldsymbol{\sin^2(\varphi)+\cos^2(\varphi) = 1}
+\boldsymbol{\operatorname{ημ}^2(\varphi)+\operatorname{συν}^2(\varphi) = 1}
 $$
 :::
 
-Στον μοναδιαίο κύκλο, οι κάθετες πλευρές έχουν μήκη $\cos(\varphi)$ και $\sin(\varphi)$, ενώ η υποτείνουσα είναι η ακτίνα, ίση με $1$. Από το Πυθαγόρειο θεώρημα προκύπτει η ταυτότητα.
+Στον μοναδιαίο κύκλο, οι κάθετες πλευρές έχουν μήκη $\operatorname{συν}(\varphi)$ και $\operatorname{ημ}(\varphi)$, ενώ η υποτείνουσα είναι η ακτίνα, ίση με $1$. Από το Πυθαγόρειο θεώρημα προκύπτει η ταυτότητα.
 
 ![Οι προβολές του σημείου σχηματίζουν ορθογώνιο τρίγωνο με υποτείνουσα ίση με 1.](../../Figures/Mathematics/unit-circle-pythagorean.svg){fig-align="center" width="360"}
