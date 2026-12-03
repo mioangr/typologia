@@ -24,6 +24,11 @@ table {
   font-size: 0.95rem;
 }
 
+.angle-value-table table thead th,
+.angle-value-table table tbody tr:first-child > * {
+  background-color: #f2f2f2;
+}
+
 .quarto-title-block .quarto-title .title {
   font-weight: 650;
 }
