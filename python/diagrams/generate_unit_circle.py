@@ -10,6 +10,9 @@ PROJECT_ROOT: pathlib.Path = pathlib.Path(__file__).resolve().parents[2]
 OUTPUT_FILE: pathlib.Path = PROJECT_ROOT / "Figures" / "Mathematics" / "unit-circle.svg"
 LINE_COLOR: str = "#808080"
 LINE_WIDTH: float = 0.75
+X_VECTOR_COLOR: str = "#1f77b4"
+Y_VECTOR_COLOR: str = "#2ca02c"
+VECTOR_WIDTH: float = 1.5
 
 
 def create_unit_circle() -> tuple[matplotlib.figure.Figure, matplotlib.axes.Axes]:
@@ -34,9 +37,13 @@ def create_unit_circle() -> tuple[matplotlib.figure.Figure, matplotlib.axes.Axes
     axis.spines["bottom"].set_linewidth(LINE_WIDTH)
     axis.spines["top"].set_visible(False)
     axis.spines["right"].set_visible(False)
-    axis.set_xticks([-1, 0, 1], labels=["-1", "0", "1"])
-    axis.set_yticks([-1, 0, 1], labels=["-1", "", "1"])
-    axis.tick_params(axis="both", colors=LINE_COLOR, length=0)
+    axis.set_xticks([])
+    axis.set_yticks([])
+    axis.text(-1.06, -0.08, "-1", ha="right", va="top", color=LINE_COLOR)
+    axis.text(1.06, -0.08, "1", ha="left", va="top", color=LINE_COLOR)
+    axis.text(-0.08, -0.08, "0", ha="right", va="top", color=LINE_COLOR)
+    axis.text(-0.08, 1.06, "1", ha="right", va="bottom", color=LINE_COLOR)
+    axis.text(-0.08, -1.06, "-1", ha="right", va="top", color=LINE_COLOR)
 
     return figure, axis
 
@@ -48,21 +55,68 @@ def draw_point_and_projections(
     y = math.sin(theta)
 
     axis.plot([0, x], [0, y], color=LINE_COLOR, linewidth=LINE_WIDTH)
+    axis.plot(
+        [x, x],
+        [y, 0],
+        color=X_VECTOR_COLOR,
+        linestyle="--",
+        linewidth=LINE_WIDTH,
+    )
+    axis.plot(
+        [x, 0],
+        [y, y],
+        color=Y_VECTOR_COLOR,
+        linestyle="--",
+        linewidth=LINE_WIDTH,
+    )
 
-    arrow_properties = {
-        "arrowstyle": "->",
-        "color": LINE_COLOR,
-        "linewidth": LINE_WIDTH,
-        "shrinkA": 0,
-        "shrinkB": 0,
-    }
-    axis.annotate("", xy=(x, 0), xytext=(0, 0), arrowprops=arrow_properties)
-    axis.annotate("", xy=(0, y), xytext=(0, 0), arrowprops=arrow_properties)
+    axis.annotate(
+        "",
+        xy=(x, 0),
+        xytext=(0, 0),
+        arrowprops={
+            "arrowstyle": "->",
+            "color": X_VECTOR_COLOR,
+            "linewidth": VECTOR_WIDTH,
+            "mutation_scale": 11,
+            "shrinkA": 0,
+            "shrinkB": 0,
+        },
+    )
+    axis.annotate(
+        "",
+        xy=(0, y),
+        xytext=(0, 0),
+        arrowprops={
+            "arrowstyle": "->",
+            "color": Y_VECTOR_COLOR,
+            "linewidth": VECTOR_WIDTH,
+            "mutation_scale": 11,
+            "shrinkA": 0,
+            "shrinkB": 0,
+        },
+    )
 
-    axis.scatter([x, x, 0], [y, 0, y], color=LINE_COLOR, zorder=5)
+    axis.scatter([x], [y], color=LINE_COLOR, zorder=5)
+    axis.scatter(
+        [x],
+        [0],
+        facecolors="none",
+        edgecolors=X_VECTOR_COLOR,
+        linewidths=LINE_WIDTH,
+        zorder=5,
+    )
+    axis.scatter(
+        [0],
+        [y],
+        facecolors="none",
+        edgecolors=Y_VECTOR_COLOR,
+        linewidths=LINE_WIDTH,
+        zorder=5,
+    )
     axis.text(x + 0.04, y + 0.04, "(συν θ, ημ θ)")
-    axis.text(x / 2, -0.1, "συν θ", ha="center", color=LINE_COLOR)
-    axis.text(-0.12, y / 2, "ημ θ", va="center", rotation=90, color=LINE_COLOR)
+    axis.text(x / 2, -0.1, "συν θ", ha="center", color=X_VECTOR_COLOR)
+    axis.text(-0.12, y / 2, "ημ θ", va="center", rotation=90, color=Y_VECTOR_COLOR)
     axis.text(0.2, 0.06, r"$\theta$")
 
 
