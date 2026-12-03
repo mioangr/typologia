@@ -3,6 +3,8 @@ project:
   output-dir: _site
   render:
     - index.qmd
+  resources:
+    - Figures/Mathematics/unit-circle.svg
 
 website:
   title: "Τυπολόγιο Μαθηματικών και Φυσικής"
