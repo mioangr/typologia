@@ -1,24 +1,11 @@
 project:
-  type: book
+  type: website
   output-dir: _site
-  execute-dir: project
-
-book:
-  title: "Τυπολόγιο Μαθηματικών"
-  subtitle: "Β΄ Λυκείου – με αναφορές στις απαραίτητες γνώσεις προηγούμενων τάξεων"
-  author: " "
-  language: el
-  chapters:
+  render:
     - index.qmd
-    - Mathematics/Algebra/Properties.qmd
-    - Mathematics/Trigonometry/UnitCircle.qmd
-  downloads:
-    - pdf
 
-execute:
-  echo: false
-  warning: false
-  freeze: auto
+website:
+  title: "Τυπολόγιο Μαθηματικών και Φυσικής"
 
 format:
   html:
@@ -26,18 +13,3 @@ format:
       - cosmo
       - styles/custom.scss
     lang: el
-    toc: true
-    toc-depth: 3
-    number-sections: true
-    code-copy: true
-    smooth-scroll: true
-  pdf:
-    pdf-engine: xelatex
-    papersize: a4
-    toc: true
-    number-sections: true
-    geometry:
-      - top=20mm
-      - bottom=20mm
-      - left=22mm
-      - right=22mm

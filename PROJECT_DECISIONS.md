@@ -93,16 +93,22 @@
 
 ```text
 Typologio/
-├── _quarto.yml
+├── _quarto.yml                 # κεντρικό site
 ├── README.md
 ├── PROJECT_DECISIONS.md
-├── index.qmd
+├── index.qmd                   # σύνδεσμοι προς τα δύο βιβλία
 ├── metadata/
 │   └── concepts.yml
 ├── Mathematics/
+│   ├── _quarto.yml             # ρυθμίσεις βιβλίου Μαθηματικών
+│   ├── index.qmd               # εισαγωγή / πρώτη σελίδα
+│   ├── HowToUse.qmd            # τελευταίο κεφάλαιο
 │   ├── Algebra/
 │   └── Trigonometry/
 ├── Physics/
+│   ├── _quarto.yml             # ρυθμίσεις βιβλίου Φυσικής
+│   ├── index.qmd
+│   └── HowToUse.qmd            # τελευταίο κεφάλαιο
 ├── Figures/
 │   └── Mathematics/
 ├── python/
@@ -112,6 +118,9 @@ Typologio/
     └── workflows/
         └── publish.yml
 ```
+
+Το κεντρικό site και τα δύο βιβλία παράγονται κάτω από το `_site/`, στους
+υποφακέλους `mathematics/` και `physics/` για τα αντίστοιχα βιβλία.
 
 ## 9. Πιλοτικό στάδιο
 

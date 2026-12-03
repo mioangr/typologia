@@ -1,0 +1,42 @@
+project:
+  type: book
+  output-dir: ../_site/physics
+  execute-dir: project
+
+book:
+  title: "Τυπολόγιο Φυσικής"
+  subtitle: "Β΄ Λυκείου – με αναφορές στις απαραίτητες γνώσεις προηγούμενων τάξεων"
+  author: " "
+  language: el
+  chapters:
+    - index.qmd
+    - HowToUse.qmd
+  downloads:
+    - pdf
+
+execute:
+  echo: false
+  warning: false
+  freeze: auto
+
+format:
+  html:
+    theme:
+      - cosmo
+      - ../styles/custom.scss
+    lang: el
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-copy: true
+    smooth-scroll: true
+  pdf:
+    pdf-engine: xelatex
+    papersize: a4
+    toc: true
+    number-sections: true
+    geometry:
+      - top=20mm
+      - bottom=20mm
+      - left=22mm
+      - right=22mm

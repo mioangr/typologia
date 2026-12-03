@@ -21,17 +21,24 @@
 quarto install tinytex
 python -m pip install -r requirements.txt
 python python/diagrams/generate_unit_circle.py
-quarto render
+quarto render .
+quarto render Mathematics
+quarto render Physics
 ```
 
 Η εγκατάσταση του TinyTeX απαιτείται μία φορά για την παραγωγή PDF.
-Το Quarto θα δημιουργήσει το HTML και το PDF στον φάκελο `_site/`.
+Το κεντρικό site και τα δύο βιβλία παράγονται στον φάκελο `_site/`. Τα βιβλία
+Μαθηματικών και Φυσικής βρίσκονται αντίστοιχα στα `_site/mathematics/` και
+`_site/physics/`.
 
 Για παραγωγή μόνο μίας μορφής:
 
 ```bash
-quarto render --to html
-quarto render --to pdf
+quarto render . --to html
+quarto render Mathematics --to html
+quarto render Mathematics --to pdf
+quarto render Physics --to html
+quarto render Physics --to pdf
 ```
 
 ## GitHub Pages
@@ -46,10 +53,14 @@ quarto render --to pdf
 
 ## Δομή
 
-- `_quarto.yml`: κεντρικές ρυθμίσεις βιβλίου και μορφών εξόδου.
-- `index.qmd`: αρχική σελίδα / εισαγωγή.
-- `Mathematics/`: περιεχόμενο Μαθηματικών.
-- `Physics/`: μελλοντικό περιεχόμενο Φυσικής.
+- `_quarto.yml` και `index.qmd`: κεντρική σελίδα με συνδέσμους προς τα δύο βιβλία.
+- `Mathematics/_quarto.yml`: ρυθμίσεις βιβλίου Μαθηματικών.
+- `Mathematics/index.qmd`: εισαγωγή και πρώτη σελίδα του βιβλίου Μαθηματικών.
+- `Mathematics/HowToUse.qmd`: τελευταίο κεφάλαιο του βιβλίου Μαθηματικών.
+- `Physics/_quarto.yml`: ρυθμίσεις βιβλίου Φυσικής.
+- `Physics/index.qmd`: προσωρινή σελίδα μέχρι να προστεθεί περιεχόμενο Φυσικής.
+- `Physics/HowToUse.qmd`: τελευταίο κεφάλαιο του βιβλίου Φυσικής.
+- `Mathematics/` και `Physics/`: θεματικά κεφάλαια των αντίστοιχων βιβλίων.
 - `metadata/concepts.yml`: δομημένα μεταδεδομένα εννοιών.
 - `Figures/`: διανυσματικά σχήματα.
 - `python/diagrams/`: κώδικας παραγωγής διαγραμμάτων.
@@ -59,3 +70,5 @@ quarto render --to pdf
 ## Αρχή συγγραφής
 
 Τα `.qmd` είναι τα κύρια αρχεία συγγραφής. Δεν επεξεργαζόμαστε χειροκίνητα τα παραγόμενα HTML/PDF. Τα σχήματα μπορούν να είναι SVG και να παράγονται από Python όταν χρειάζεται ακρίβεια ή επαναληψιμότητα.
+
+Οι τάξεις διδασκαλίας που εμφανίζονται στο πιλοτικό υλικό είναι ενδεικτικές και πρέπει να επαληθευτούν από τα επίσημα σχολικά βιβλία και προγράμματα σπουδών πριν θεωρηθούν οριστικές.

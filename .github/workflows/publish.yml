@@ -47,8 +47,13 @@ jobs:
           version: release
           tinytex: true
 
-      - name: Render book (HTML and PDF)
+      - name: Render central index
         uses: quarto-dev/quarto-actions/render@v2
+
+      - name: Render mathematics and physics books
+        run: |
+          quarto render Mathematics
+          quarto render Physics
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
