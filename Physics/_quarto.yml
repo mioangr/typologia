@@ -26,6 +26,7 @@ format:
       - ../styles/custom.scss
     lang: el
     toc: true
+    toc-location: left
     toc-depth: 3
     number-sections: true
     code-copy: true

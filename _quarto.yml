@@ -5,6 +5,11 @@ project:
     - index.qmd
   resources:
     - Figures/Mathematics/unit-circle.svg
+    - Figures/Mathematics/unit-circle-sine-reflection.svg
+    - Figures/Mathematics/unit-circle-sine-opposite.svg
+    - Figures/Mathematics/unit-circle-cosine-reflection.svg
+    - Figures/Mathematics/unit-circle-cosine-opposite.svg
+    - Figures/Mathematics/unit-circle-pythagorean.svg
 
 website:
   title: "Τυπολόγιο Μαθηματικών και Φυσικής"
