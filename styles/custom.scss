@@ -28,6 +28,31 @@ table {
   font-size: 0.95rem;
 }
 
+.free-fall-table table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.free-fall-table th:nth-child(1),
+.free-fall-table td:nth-child(1) {
+  width: 18%;
+}
+
+.free-fall-table th:nth-child(2),
+.free-fall-table td:nth-child(2) {
+  width: 10%;
+}
+
+.free-fall-table th:nth-child(3),
+.free-fall-table td:nth-child(3) {
+  width: 60%;
+}
+
+.free-fall-table th:nth-child(4),
+.free-fall-table td:nth-child(4) {
+  width: 12%;
+}
+
 .angle-value-table table thead th,
 .angle-value-table table tbody tr:first-child > * {
   background-color: #f2f2f2;
