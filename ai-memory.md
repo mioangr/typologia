@@ -6,6 +6,10 @@
 - Keep explanations concise, organize content by topic, and avoid repeating equivalent formulas.
 - Use clear, consistent sign conventions and include SI units when listing physical quantities.
 - For motion summary tables, use four columns: description, symbol, equations/explanations, and SI units.
+- Center the symbol and SI-units columns in motion tables.
+- In Quarto Markdown pipe-table cells rendered to HTML, use `<br/>` for intentional line breaks; ordinary source newlines do not reliably create separate lines in a cell.
+- Start each motion page with a “How do we identify this motion?” prompt and practical criteria a student can check.
+- When defining collisions, state momentum conservation once before the table; distinguish inelastic from plastic collisions (the latter leave the bodies joined) and give kinetic-energy behavior in its own column without repeating it in definitions.
 - Keep this file current when new preferences or recurring build lessons emerge.
 
 ## Build lessons
