@@ -26,6 +26,7 @@ execute:
 
 format:
   html:
+    page-layout: full
     theme:
       - cosmo
       - ../styles/custom.scss
