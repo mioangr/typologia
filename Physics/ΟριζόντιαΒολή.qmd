@@ -6,8 +6,49 @@ title: "Οριζόντια βολή"
 Αγνοούμε την αντίσταση του αέρα.  
 Η επιτάχυνση της βαρύτητας είναι $g$.
 
-εξισωση τροχιας?
 
+<figure style="text-align: center;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" aria-labelledby="projectile-title projectile-description" style="width: 100%; max-width: 720px; height: auto;">
+  <title id="projectile-title">Σχηματική αναπαράσταση οριζόντιας βολής</title>
+  <desc id="projectile-description">Σώμα μάζας m εκτοξεύεται οριζόντια με αρχική ταχύτητα u₀ από ύψος h. Η παραβολική τροχιά καταλήγει στο σημείο πτώσης, ενώ το βεληνεκές S μετριέται από την κατακόρυφη προβολή του σημείου εκτόξευσης. Σε ενδιάμεσο σημείο φαίνονται η ταχύτητα u και οι συνιστώσες της uₓ και uᵧ.</desc>
+  <defs>
+    <marker id="projectile-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/>
+    </marker>
+  </defs>
+  <style>
+    .ground { stroke: #536273; stroke-width: 2; }
+    .trajectory { fill: none; stroke: #16835d; stroke-width: 3; }
+    .dimension { stroke: #536273; stroke-width: 1.8; marker-start: url(#projectile-arrow); marker-end: url(#projectile-arrow); }
+    .initial, .horizontal { stroke: #1769aa; stroke-width: 2.5; marker-end: url(#projectile-arrow); }
+    .vertical { stroke: #c43d3d; stroke-width: 2.5; marker-end: url(#projectile-arrow); }
+    .resultant { stroke: #7646a8; stroke-width: 2.8; marker-end: url(#projectile-arrow); }
+    .label { fill: #202a35; font: 16px sans-serif; }
+    .small-label { fill: #202a35; font: 14px sans-serif; }
+  </style>
+  <line class="ground" x1="88" y1="305" x2="650" y2="305"/>
+  <path class="trajectory" d="M 150 90 Q 300 90 570 305"/>
+  <line class="dimension" x1="112" y1="98" x2="112" y2="297"/>
+  <text class="label" x="92" y="203" text-anchor="end">h</text>
+  <line class="initial" x1="160" y1="90" x2="246" y2="90"/>
+  <text class="label" x="202" y="75" text-anchor="middle">u₀</text>
+  <circle cx="150" cy="90" r="8" fill="#202a35"/>
+  <text class="label" x="132" y="66" text-anchor="end">m</text>
+  <circle cx="300" cy="150" r="5" fill="#202a35"/>
+  <line class="horizontal" x1="300" y1="150" x2="380" y2="150"/>
+  <line class="vertical" x1="380" y1="150" x2="380" y2="192"/>
+  <line class="resultant" x1="300" y1="150" x2="380" y2="192"/>
+  <text class="small-label" x="338" y="139" text-anchor="middle">uₓ</text>
+  <text class="small-label" x="390" y="176">uᵧ</text>
+  <text class="small-label" x="322" y="181" fill="#7646a8">u</text>
+  <circle cx="570" cy="305" r="5" fill="#202a35"/>
+  <text class="small-label" x="570" y="282" text-anchor="middle">Σημείο πτώσης</text>
+  <line class="dimension" x1="150" y1="341" x2="570" y2="341"/>
+  <text class="label" x="360" y="365" text-anchor="middle">Βεληνεκές S</text>
+  <text class="small-label" x="360" y="25" text-anchor="middle">Τροχιά και συνιστώσες της ταχύτητας σε τυχαίο σημείο</text>
+</svg>
+<figcaption>Σχηματική αναπαράσταση της οριζόντιας βολής.</figcaption>
+</figure>
 
 ### Ιδιότητες:  
 * Η οριζόντια βολή είναι σύνθεση δύο ανεξάρτητων κινήσεων:  
@@ -39,8 +80,8 @@ $T_{\mathrm{ολ}}=\sqrt{\frac{2h}{g}}$.
 | Επιτάχυνση | $a$ | $a_x=0$, $a_y=-g$. | $\mathrm{m/s^2}$ |
 | Συνολική δύναμη που ασκείται στο σώμα | $F_{\mathrm{ολ}}, B$ | Η μόνη δύναμη είναι το βάρος: $\vec{F}_{\mathrm{ολ}}=\vec{B}$, με μέτρο $B=mg$ και φορά προς τα κάτω. | $\mathrm{N}$ |
 | Διάρκεια πτώσης | $T_{\mathrm{ολ}}$ | Από $y=0$: $T_{\mathrm{ολ}}=\sqrt{\frac{2h}{g}}$. | $\mathrm{s}$ |
-| Απόσταση x(t) | | $x(t)=u_0t$ | |
-| Απόσταση y(t) | | $y(t)=h-\frac{1}{2}gt^2$ | |
+| Απόσταση $x(t)$ | | $x(t)=u_0t$ | $\mathrm{m}$ |
+| Απόσταση $y(t)$ | | $y(t)=h-\frac{1}{2}gt^2$ | $\mathrm{m}$ |
 | Εξίσωση τροχιάς |  | $y=h-\frac{g}{2}\left(\frac{x}{u_0}\right)^2$ |  |
 | Διάστημα που διανύθηκε |     | $x=u_0t$, $y=h-\frac{1}{2}gt^2$  | $\mathrm{m}$ |
 | Βεληνεκές | $S$ | $S=u_0T_{\mathrm{ολ}}=u_0\sqrt{\frac{2h}{g}}$. | $\mathrm{m}$ |
